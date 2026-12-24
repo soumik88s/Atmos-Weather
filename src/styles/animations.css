@@ -1,0 +1,127 @@
+@keyframes atmosSpinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes atmosPulseHalo {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.92;
+  }
+}
+
+@keyframes atmosCloudDrift {
+  0% {
+    transform: translate3d(-8%, 0, 0);
+  }
+  50% {
+    transform: translate3d(8%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-8%, 0, 0);
+  }
+}
+
+@keyframes atmosFogDrift {
+  0% {
+    transform: translate3d(-12%, 0, 0);
+    opacity: 0.42;
+  }
+  50% {
+    transform: translate3d(12%, -2%, 0);
+    opacity: 0.66;
+  }
+  100% {
+    transform: translate3d(-12%, 0, 0);
+    opacity: 0.42;
+  }
+}
+
+@keyframes atmosShimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes atmosStarTwinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes atmosFloatGentle {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+.anim-spin-slow {
+  animation: atmosSpinSlow 58s linear infinite;
+}
+
+.anim-halo {
+  animation: atmosPulseHalo 7.5s ease-in-out infinite;
+}
+
+.anim-cloud-slow {
+  animation: atmosCloudDrift 36s ease-in-out infinite;
+}
+
+.anim-cloud-mid {
+  animation: atmosCloudDrift 24s ease-in-out infinite reverse;
+}
+
+.anim-fog-layer {
+  animation: atmosFogDrift 28s ease-in-out infinite;
+}
+
+.anim-float-gentle {
+  animation: atmosFloatGentle 8s ease-in-out infinite;
+}
+
+/* Loading skeleton shimmer */
+.skeleton-block {
+  position: relative;
+  overflow: hidden;
+  background: var(--border-hairline);
+}
+
+.skeleton-block::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.28) 50%, transparent 100%);
+  animation: atmosShimmer 1.6s ease-in-out infinite;
+}
+
+/* Pause CSS atmospheric animations when tab is hidden or animations are paused */
+[data-anim-paused="true"] .anim-spin-slow,
+[data-anim-paused="true"] .anim-halo,
+[data-anim-paused="true"] .anim-cloud-slow,
+[data-anim-paused="true"] .anim-cloud-mid,
+[data-anim-paused="true"] .anim-fog-layer,
+[data-anim-paused="true"] .anim-float-gentle {
+  animation-play-state: paused !important;
+}

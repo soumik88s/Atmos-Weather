@@ -1,0 +1,6 @@
+{
+  "name": "Atmos Weather",
+  "description": "Every weather has a story. An immersive, cinematic Windows desktop weather experience with real-time Open-Meteo forecasts and dynamic environmental animations.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
